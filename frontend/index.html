@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 EcoTrack - Plateforme de Suivi Environnemental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <div class="brand-text">
+                        <h1>EcoTrack</h1>
+                        <span>Surveillance Environnementale</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#indicators" class="nav-link" data-section="indicators">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Indicateurs</span>
+                </a>
+                <a href="#zones" class="nav-link" data-section="zones">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Zones</span>
+                </a>
+                <a href="#reports" class="nav-link" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Rapports</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <div id="auth-section">
+                    <button id="login-btn" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Connexion</span>
+                    </button>
+                    <div id="user-menu" class="user-menu" style="display: none;">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-email"></span>
+                        </div>
+                        <button id="logout-btn" class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Authentication Modal -->
+        <div id="auth-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-lock"></i> Connexion à EcoTrack</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">Connexion</button>
+                        <button class="tab-btn" data-tab="register">Inscription</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- Formulaire de Connexion -->
+                        <form id="login-form" class="auth-form active">
+                            <div class="form-group">
+                                <label for="login-email">Adresse Email</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="login-email" placeholder="votre@email.com" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password">Mot de passe</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="login-password" placeholder="Votre mot de passe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="remember-me">
+                                    <span class="checkmark"></span>
+                                    Se souvenir de moi
+                                </label>
+                                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full btn-lg">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Se connecter
+                            </button>
+                        </form>
+                        
+                        <!-- Formulaire d'Inscription -->
+                        <form id="register-form" class="auth-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="register-firstname">Prénom</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="register-firstname" placeholder="Votre prénom" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="register-lastname">Nom</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="register-lastname" placeholder="Votre nom" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-email">Adresse Email</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="register-email" placeholder="votre@email.com" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-password">Mot de passe</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="register-password" placeholder="Créez un mot de passe" required>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill" data-strength="0"></div>
+                                    </div>
+                                    <span class="strength-text">Faible</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-confirm-password">Confirmer le mot de passe</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="register-confirm-password" placeholder="Confirmez votre mot de passe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="accept-terms" required>
+                                    <span class="checkmark"></span>
+                                    J'accepte les <a href="#" class="link">conditions d'utilisation</a> et la <a href="#" class="link">politique de confidentialité</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success btn-full btn-lg">
+                                <i class="fas fa-user-plus"></i>
+                                Créer mon compte
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div id="auth-message" class="message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Tableau de Bord Environnemental</h2>
+                <p>Surveillance en temps réel des indicateurs environnementaux de votre région</p>
+            </div>
+
+            <!-- Filtres Avancés -->
+            <div class="filters-card">
+                <div class="filter-header">
+                    <h3><i class="fas fa-sliders-h"></i> Filtres Avancés</h3>
+                    <button class="btn btn-outline" id="reset-filters">
+                        <i class="fas fa-redo"></i>
+                        Réinitialiser
+                    </button>
+                </div>
+                
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <div class="filter-item">
+                            <label for="zone-filter"><i class="fas fa-map-marker-alt"></i> Zone géographique</label>
+                            <select id="zone-filter" class="form-select">
+                                <option value="">Toutes les zones</option>
+                                <option value="paris">Paris Centre (75000)</option>
+                                <option value="lyon">Lyon Métropole (69000)</option>
+                                <option value="marseille">Marseille (13000)</option>
+                                <option value="bordeaux">Bordeaux (33000)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="indicator-type"><i class="fas fa-chart-bar"></i> Type d'indicateur</label>
+                            <select id="indicator-type" class="form-select">
+                                <option value="all">Tous les indicateurs</option>
+                                <option value="air_quality">Qualité de l'air</option>
+                                <option value="co2">Émissions CO2</option>
+                                <option value="energy">Consommation énergétique</option>
+                                <option value="waste">Gestion des déchets</option>
+                                <option value="water">Qualité de l'eau</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="filter-item">
+                            <label for="date-from"><i class="fas fa-calendar-alt"></i> Date de début</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="date-from" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="date-to"><i class="fas fa-calendar-alt"></i> Date de fin</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="date-to" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button id="apply-filters" class="btn btn-primary">
+                            <i class="fas fa-filter"></i>
+                            Appliquer les filtres
+                        </button>
+                        <button id="export-data" class="btn btn-outline">
+                            <i class="fas fa-download"></i>
+                            Exporter les données
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartes de Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon air-quality">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            2.3%
+                        </div>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Qualité de l'Air</h3>
+                        <div class="stat-value" id="air-quality-value">68.2</div>
+                        <div class="stat-subtitle">Index de qualité (AQI)</div>
+                        <div class="stat-description">
+                            <span class="status-badge good">Bonne</span>
+                            Dernière mise à jour: Il y a 2h
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon co2">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="stat-trend negative">
+                            <i class="fas fa-arrow-down"></i>
+                            1.7%
+                        </div>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Émissions CO2</h3>
+                        <div class="stat-value" id="co2-value">245</div>
+                        <div class="stat-subtitle">kg CO2/m²</div>
+                        <div class="stat-description">
+                            <span class="status-badge moderate">Modéré</span>
+                            Dernière mise à jour: Aujourd'hui
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon energy">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-down"></i>
+                            4.1%
+                        </div>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Consommation Énergétique</h3>
+                        <div class="stat-value" id="energy-value">1.24</div>
+                        <div class="stat-subtitle">MWh/habitant</div>
+                        <div class="stat-description">
+                            <span class="status-badge good">Efficace</span>
+                            Dernière mise à jour: Il y a 4h
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon waste">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            3.2%
+                        </div>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Recyclage des Déchets</h3>
+                        <div class="stat-value" id="waste-value">78.5%</div>
+                        <div class="stat-subtitle">Taux de recyclage</div>
+                        <div class="stat-description">
+                            <span class="status-badge excellent">Excellent</span>
+                            Dernière mise à jour: Hier
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Évolution de la Qualité de l'Air</h3>
+                        <div class="chart-actions">
+                            <select class="form-select small">
+                                <option>7 derniers jours</option>
+                                <option>30 derniers jours</option>
+                                <option>3 derniers mois</option>
+                            </select>
+                            <button class="btn-icon" title="Télécharger">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="air-quality-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Répartition des Émissions</h3>
+                        <div class="chart-actions">
+                            <button class="btn-icon" title="Télécharger">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emissions-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Indicateurs -->
+        <section id="indicators" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Gestion des Indicateurs</h2>
+                <p>Ajoutez et gérez vos indicateurs environnementaux</p>
+            </div>
+
+            <!-- Formulaire d'Ajout d'Indicateur -->
+            <div class="form-card">
+                <div class="form-header">
+                    <h3><i class="fas fa-plus-circle"></i> Nouvel Indicateur Environnemental</h3>
+                    <span class="form-subtitle">Remplissez les informations ci-dessous pour ajouter un nouvel indicateur</span>
+                </div>
+                
+                <form id="indicator-form" class="advanced-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="indicator-type" class="required">Type d'indicateur</label>
+                            <select id="indicator-type" class="form-select" required>
+                                <option value="">Sélectionnez un type</option>
+                                <option value="air_quality">Qualité de l'air</option>
+                                <option value="co2">Émissions CO2</option>
+                                <option value="energy">Consommation énergétique</option>
+                                <option value="waste">Gestion des déchets</option>
+                                <option value="water">Qualité de l'eau</option>
+                                <option value="biodiversity">Biodiversité</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="indicator-value" class="required">Valeur</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="indicator-value" step="0.01" placeholder="0.00" required>
+                                <span class="input-unit" id="value-unit">unité</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="indicator-zone" class="required">Zone géographique</label>
+                            <select id="indicator-zone" class="form-select" required>
+                                <option value="">Sélectionnez une zone</option>
+                                <option value="paris">Paris Centre (75000)</option>
+                                <option value="lyon">Lyon Métropole (69000)</option>
+                                <option value="marseille">Marseille (13000)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="indicator-date" class="required">Date de mesure</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="datetime-local" id="indicator-date" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="indicator-source">Source de données</label>
+                        <select id="indicator-source" class="form-select">
+                            <option value="">Sélectionnez une source</option>
+                            <option value="capteur">Capteur local</option>
+                            <option value="open_aq">OpenAQ</option>
+                            <option value="ademe">ADEME</option>
+                            <option value="manual">Saisie manuelle</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="indicator-notes">Notes supplémentaires</label>
+                        <textarea id="indicator-notes" rows="3" placeholder="Ajoutez des observations ou commentaires..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-indicator">
+                            <i class="fas fa-times"></i>
+                            Annuler
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Enregistrer l'indicateur
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Liste des Indicateurs -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Liste des Indicateurs</h3>
+                    <div class="table-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-indicators" placeholder="Rechercher un indicateur...">
+                        </div>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-sync"></i>
+                            Actualiser
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="indicators-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Valeur</th>
+                                <th>Zone</th>
+                                <th>Date</th>
+                                <th>Source</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="indicator-type">
+                                        <i class="fas fa-wind"></i>
+                                        <span>Qualité Air</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="value-display">
+                                        <span class="value">68.2</span>
+                                        <span class="unit">AQI</span>
+                                    </div>
+                                </td>
+                                <td>Paris (75000)</td>
+                                <td>15 Nov 2024</td>
+                                <td>OpenAQ</td>
+                                <td><span class="status-badge good">Actif</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Éditer">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination-info">
+                        Affichage de 1 à 10 sur 124 indicateurs
+                    </div>
+                    <div class="pagination">
+                        <button class="btn btn-outline" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-outline active">1</button>
+                        <button class="btn btn-outline">2</button>
+                        <button class="btn btn-outline">3</button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>EcoTrack</span>
+                </div>
+                <p class="footer-description">
+                    Plateforme innovante de surveillance environnementale pour un avenir durable et responsable.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#indicators">Indicateurs</a></li>
+                    <li><a href="#zones">Zones</a></li>
+                    <li><a href="#reports">Rapports</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Ressources</h4>
+                <ul class="footer-links">
+                    <li><a href="/docs">Documentation API</a></li>
+                    <li><a href="#">Guide d'utilisation</a></li>
+                    <li><a href="#">Sources de données</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> contact@ecotrack.fr</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Paris, France</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 EcoTrack - Plateforme de Surveillance Environnementale. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/dashboard.js"></script>
+    <script src="scripts/forms.js"></script>
+    <script src="scripts/charts.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+__pycache__/
+.env
+*.pyc
+*.db
+.venv/
+# Environnements virtuels Python
+venv/
+env/
+.venv/
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environnement
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Base de données
+*.db
+*.sqlite3
+instance/
+
+# Migrations (si vous voulez versionner, sinon décommentez)
+# migrations/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.parcel-cache/
+
+# Docker
+.docker/
+
+# Base de données
+*.db
+*.sqlite3
+instance/
+
+# Environnement
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env/
